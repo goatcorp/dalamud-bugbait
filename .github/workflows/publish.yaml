@@ -20,11 +20,11 @@ jobs:
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
           secrets: |
               DEFAULT_WEBHOOK
-              OPENAI_TOKEN
               AVATAR_PEPPER
               PACBOT_URL
               PACBOT_TOKEN
         env:
           DEFAULT_WEBHOOK: ${{ secrets.DEFAULT_WEBHOOK }}
-          OPENAI_TOKEN: ${{ secrets.OPENAI_TOKEN }}
           AVATAR_PEPPER: ${{ secrets.AVATAR_PEPPER }}
+          PACBOT_URL: ${{ secrets.PACBOT_URL }}
+          PACBOT_TOKEN: ${{ secrets.PACBOT_TOKEN }}
