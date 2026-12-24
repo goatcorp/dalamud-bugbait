@@ -300,8 +300,22 @@ async function sendWebHook(
       "content-type": "application/json;charset=UTF-8",
     },
   }
-  const response = await fetch(env.DEFAULT_WEBHOOK, init)
-  return response.status === 204;
+
+  const botPost = await fetch(env.PACBOT_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        pluginname: name,
+        token: env.PACBOT_TOKEN,
+        embed: JSON.stringify(embed)
+      })
+    });
+
+  if (botPost.status !== 200) {
+    const response = await fetch(env.DEFAULT_WEBHOOK, init)
+    return response.status === 204;
+  }
+
+  return true;
 }
 
 export default {
